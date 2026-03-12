@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosting Company | Premium Hosting Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Domain Prices */
+        .domain-prices {
+            background: #f8f9fa;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .domain-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .domain-item {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .feature-item h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .price {
+            font-size: 36px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .price span {
+            font-size: 14px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            color: #666;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .btn-small {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-small:hover {
+            background: #5a67d8;
+        }
+
+        /* File Management */
+        .file-management {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .management-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .testimonial-card h4 {
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .testimonial-card .position {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* Guarantee Section */
+        .guarantee {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .guarantee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .guarantee-item h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* Free Hosting */
+        .free-hosting {
+            padding: 60px 0;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .free-hosting h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .free-hosting p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #666;
+        }
+
+        .brands {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .brands span {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+            }
+
+            .domain-grid {
+                gap: 20px;
+            }
+
+            .domain-item {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">Hosting Company</div>
+                <ul class="nav-menu">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Service</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Premium Hosting Services</h1>
+            <p>Donec sollicitudin molestie malesuada. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae donec velit neque</p>
+            <a href="#" class="btn">GET WEB HOSTING</a>
+        </div>
+    </section>
+
+    <!-- Domain Prices -->
+    <section class="domain-prices">
+        <div class="container">
+            <div class="domain-grid">
+                <span class="domain-item">.com $8.99/yr</span>
+                <span class="domain-item">.net $8.99/yr</span>
+                <span class="domain-item">.org $8.99/yr</span>
+                <span class="domain-item">.gov $8.99/yr</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services -->
+    <section class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>OUR SERVICES</h2>
+                <p>Donec sollicitudin molestie malesuada. Lorem ipsum dolor sit amet, consect adipiscing amet sit dolor</p>
+                <a href="#" class="btn-small" style="margin-top: 20px; display: inline-block;">ALL SERVICES</a>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Safe & Secure</h3>
+                    <p>Your content goes here. Edit or remove this text inline or in the module Content settings.</p>
+                    <a href="#" class="service-link">CLICK HERE →</a>
+                </div>
+                <div class="service-card">
+                    <h3>Secure Backups</h3>
+                    <p>Your content goes here. Edit or remove this text inline or in the module Content settings.</p>
+                    <a href="#" class="service-link">CLICK HERE →</a>
+                </div>
+                <div class="service-card">
+                    <h3>Uptime Guarantee</h3>
+                    <p>Your content goes here. Edit or remove this text inline or in the module Content settings.</p>
+                    <a href="#" class="service-link">CLICK HERE →</a>
+                </div>
+                <div class="service-card">
+                    <h3>Dedicated Support</h3>
+                    <p>Your content goes here. Edit or remove this text inline or in the module Content settings.</p>
+                    <a href="#" class="service-link">CLICK HERE →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Enjoy Preconfigured Setups or Full Control</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla pulvinar libero eget enim imperdiet, et finibus tortor tristique.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h4>Mauris dignissim viverra mauris non laoreet</h4>
+                </div>
+                <div class="feature-item">
+                    <h4>Mauris dignissim viverra mauris non laoreet</h4>
+                </div>
+                <div class="feature-item">
+                    <h4>Mauris dignissim viverra mauris non laoreet</h4>
+                </div>
+                <div class="feature-item">
+                    <h4>Mauris dignissim viverra mauris non laoreet</h4>
+                </div>
+                <div class="feature-item">
+                    <h4>Mauris dignissim viverra mauris non laoreet</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>PRICING</h2>
+                <h3 style="font-size: 28px; color: #667eea;">Web Hosting Plans & Pricing</h3>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Shared Hosting</h3>
+                    <div class="price">$3.99<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>25000 visits per month</li>
+                        <li>1 Site</li>
+                        <li>50GB Storage</li>
+                        <li>256 GB Bandwidth/mo</li>
+                        <li>24/7 Support</li>
+                        <li>Unlimited Email Addresses</li>
+                    </ul>
+                    <a href="#" class="btn-small">Choose Plan</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <h3>Pro Plan</h3>
+                    <div class="price">$12.99<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>25000 visits per month</li>
+                        <li>1 Site</li>
+                        <li>50GB Storage</li>
+                        <li>256 GB Bandwidth/mo</li>
+                        <li>24/7 Support</li>
+                        <li>Unlimited Email Addresses</li>
+                    </ul>
+                    <a href="#" class="btn-small">Choose Plan</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Private Hosting</h3>
+                    <div class="price">$29.99<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>25000 visits per month</li>
+                        <li>1 Site</li>
+                        <li>50GB Storage</li>
+                        <li>256 GB Bandwidth/mo</li>
+                        <li>24/7 Support</li>
+                        <li>Unlimited Email Addresses</li>
+                    </ul>
+                    <a href="#" class="btn-small">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- File Management -->
+    <section class="file-management">
+        <div class="container">
+            <div class="section-title">
+                <h2>FILE MANAGEMENT</h2>
+                <h3 style="font-size: 28px; color: #667eea;">Safe and Secure Web Hosting & Backups</h3>
+            </div>
+
+            <div class="management-grid">
+                <div class="management-item">
+                    <h4>Mauris dignissim vive</h4>
+                    <p>Donec sollicitudin molestie malesuada. Vivamus magna justo, lacinia eget consectetur sed, convallis at tellus.</p>
+                </div>
+                <div class="management-item">
+                    <h4>Mauris dignissim vive</h4>
+                    <p>Donec sollicitudin molestie malesuada. Vivamus magna justo, lacinia eget consectetur sed, convallis at tellus.</p>
+                </div>
+                <div class="management-item">
+                    <h4>Mauris dignissim vive</h4>
+                    <p>Donec sollicitudin molestie malesuada. Vivamus magna justo, lacinia eget consectetur sed, convallis at tellus.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn-small">LEARN MORE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Easy Setup -->
+    <section class="features" style="background: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2>EASY SETUP</h2>
+                <h3 style="font-size: 28px; color: #667eea;">One Click Installs</h3>
+            </div>
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <p style="margin-bottom: 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla pulvinar libero eget enim imperdiet, et finibus tortor tristique.</p>
+                <ul style="list-style: none; text-align: left; margin-bottom: 30px;">
+                    <li style="margin-bottom: 10px;">✅ Mauris dignissim viverra mauris non laoreet.</li>
+                    <li style="margin-bottom: 10px;">✅ Ut sem odio, rutrum vestibulum nibh et</li>
+                    <li style="margin-bottom: 10px;">✅ Vestibulum ante ipsum primis in faucibus orci</li>
+                    <li style="margin-bottom: 10px;">✅ Mauris dignissim viverra mauris non laoreet.</li>
+                </ul>
+                <a href="#" class="btn-small">CLICK HERE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>WHAT THEY'RE SAYING</h2>
+                <h3 style="font-size: 28px; color: #667eea;">Customer Testimonials</h3>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <h4>Jane Smith</h4>
+                    <div class="position">Dev Lead, Divi Corner</div>
+                    <p>Your content goes here. Edit or remove this text inline or in the module Content settings.</p>
+                </div>
+                <div class="testimonial-card">
+                    <h4>Dan Greene</h4>
+                    <div class="position">IT Director, Monarch Inc.</div>
+                    <p>Your content goes here. Edit or remove this text inline or in the module Content settings.</p>
+                </div>
+                <div class="testimonial-card">
+                    <h4>John Doe</h4>
+                    <div class="position">CEO, Extra Space</div>
+                    <p>Your content goes here. Edit or remove this text inline or in the module Content settings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee -->
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-grid">
+                <div class="guarantee-item">
+                    <h3>Satisfaction Guaranteed</h3>
+                    <h4 style="margin-bottom: 20px;">24/7 Award Winning Support</h4>
+                    <p style="margin-bottom: 20px;">Donec rutrum congue leo eget malesuada. Nulla porttitor accumsan tincidunt.</p>
+                    <a href="#" class="btn">CONTACT US</a>
+                </div>
+                <div class="guarantee-item">
+                    <h3>30 Day Money Back Guarantee</h3>
+                    <p style="margin-bottom: 20px;">Donec rutrum congue leo eget malesuada. Nulla porttitor accumsan tincidunt.</p>
+                    <a href="#" class="btn">LEARN MORE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Hosting -->
+    <section class="free-hosting">
+        <div class="container">
+            <h2>30 Days of Free Hosting</h2>
+            <p>Donec sollicitudin molestie malesuada. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <a href="#" class="btn">LEARN HOW</a>
+
+            <div class="brands">
+                <span>sites.google.com</span>
+                <span>sites.google.com</span>
+                <span>sites.google.com</span>
+                <span>sites.google.com</span>
+                <span>sites.google.com</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Hosting Company. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
